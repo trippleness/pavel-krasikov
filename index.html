@@ -2338,13 +2338,14 @@
       position:fixed;
       z-index:39;
       inset:auto 0 0;
+      width:100%;
       padding:var(--contact-bar-gap) max(10px,env(safe-area-inset-right,0px)) calc(var(--contact-bar-gap) + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));
       background:#FBF8F3;
       border-top:1px solid var(--hair);
       box-shadow:0 -4px 20px rgba(33,29,25,.08);
     }
     body.menu-open .mobile-contact-bar{visibility:hidden;}
-    .mobile-contact-bar__inner{max-width:480px;margin-inline:auto;display:grid;gap:var(--contact-bar-gap);}
+    .mobile-contact-bar__inner{display:grid;gap:var(--contact-bar-gap);}
     .mobile-contact-bar__links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
     .mobile-contact-bar a{
       display:flex;
@@ -3017,7 +3018,7 @@
   </div>
 </footer>
 
-<nav class="mobile-contact-bar" aria-label="Связаться с Павлом">
+<div class="mobile-contact-bar" role="navigation" aria-label="Связаться с Павлом">
   <div class="mobile-contact-bar__inner">
     <a class="mobile-contact-bar__phone" href="tel:+79062346890" aria-label="Позвонить Павлу по номеру +7 906 234 68 90">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5A18 18 0 0 1 3.6 5.7 2 2 0 0 1 5.6 3.5h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.5 2.1l-1.3 1.3a14 14 0 0 0 4.8 4.8l1.3-1.3a2 2 0 0 1 2.1-.5l2.8.5a2 2 0 0 1 1.7 2Z"/></svg>
@@ -3029,7 +3030,7 @@
       <a href="https://max.ru/u/f9LHodD0cOIPQVKEjyAyUxxWowrtlN6LX6ekpKi80BvbyaUdpTDxIpK2ud0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-9.1 14.1L2 22l5.9-.9A10 10 0 1 0 12 2Zm0 4a6 6 0 0 0-5.4 8.6l-.3 3.1 3.1-.3A6 6 0 1 0 12 6Z"/></svg><span>MAX</span></a>
     </div>
   </div>
-</nav>
+</div>
 
 <dialog class="messenger-dialog" id="messengerDialog" aria-labelledby="messengerTitle" aria-describedby="messengerDescription">
   <button class="messenger-close" type="button" aria-label="Закрыть выбор мессенджера">×</button>
