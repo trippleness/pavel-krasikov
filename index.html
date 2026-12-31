@@ -2367,6 +2367,26 @@
     .mobile-contact-bar a:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px;}
     .mobile-contact-bar a:active{opacity:.82;}
   }
+  .reviews-section{
+    padding:clamp(48px,7vw,88px) clamp(20px,4vw,56px);
+    background:#F7F4EF;
+    border-block:1px solid var(--hair);
+  }
+  .reviews-wrap{max-width:760px;margin-inline:auto;}
+  .reviews-section h2{font-size:clamp(30px,5vw,46px);margin-bottom:24px;}
+  .review-card{
+    margin:0;
+    padding:clamp(20px,4vw,36px);
+    border:1px solid var(--hair);
+    border-radius:18px;
+    background:var(--bg);
+  }
+  .review-card figcaption{display:grid;gap:6px;}
+  .review-card strong{font-family:'Bitter',serif;font-size:20px;}
+  .review-rating{color:var(--accent);letter-spacing:.13em;}
+  .review-source{font-size:14px;color:var(--ink-soft);}
+  .review-card blockquote{margin:18px 0 0;color:var(--ink-soft);line-height:1.6;}
+  .review-card blockquote p{margin:0;}
 </style>
 
 </head>
@@ -2912,6 +2932,22 @@
 </section>
 
 
+
+<section class="reviews-section" id="reviews" aria-labelledby="reviews-title">
+  <div class="reviews-wrap">
+    <h2 id="reviews-title">Отзывы клиентов</h2>
+    <figure class="review-card">
+      <figcaption>
+        <strong>Гид Леонид</strong>
+        <span class="review-rating" role="img" aria-label="5 из 5 звёзд">★★★★★</span>
+        <span class="review-source">Яндекс Услуги · <time datetime="2026-10-25">25.10.2026</time></span>
+      </figcaption>
+      <blockquote>
+        <p>Для меня лучшее соотношение цены и качества. Пожелания мои учтены, аккуратно, сам Павел докупал герметики, крестики и по чекам я просто заплатил без прибавки за доставку. Ещё понравился порядок на рабочем месте. Рекомендую к сотрудничеству !</p>
+      </blockquote>
+    </figure>
+  </div>
+</section>
 
 <section class="faq-section" id="faq">
   <div class="faq-wrap">
