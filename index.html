@@ -2391,6 +2391,39 @@
   .review-source{font-size:14px;color:var(--ink-soft);}
   .review-card blockquote{margin:18px 0 0;color:var(--ink-soft);line-height:1.6;}
   .review-card blockquote p{margin:0;}
+  .rate-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px;
+  }
+  .rate-card{
+    padding:clamp(18px,2.4vw,28px);
+    border:1px solid var(--hair);
+    border-radius:18px;
+    background:var(--bg);
+  }
+  .rate-card h3{
+    margin:0 0 12px;
+    font:600 21px/1.2 'Bitter',serif;
+  }
+  .rate-card dl,.rate-card dd{margin:0;}
+  .rate-row{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) max-content;
+    align-items:baseline;
+    gap:8px 12px;
+    padding:12px 0;
+    border-bottom:1px solid var(--hair-soft);
+    font-size:14px;
+    line-height:1.45;
+  }
+  .rate-row:last-child{border-bottom:0;}
+  .rate-card dd{color:var(--accent-deep);font-weight:600;text-align:right;}
+  .rate-bathroom{margin:16px 0 24px;background:#F7F4EF;}
+  .rate-bathroom .rate-row{font-size:clamp(16px,2vw,20px);font-weight:600;padding:0;}
+  @media(max-width:1050px){
+    .rate-grid{grid-template-columns:1fr;}
+  }
 </style>
 
 </head>
@@ -2835,6 +2868,82 @@
       </div>
       <p>Два помещения одинакового размера могут отличаться по подготовке, формату плитки и количеству сложных узлов. Поэтому сначала оцениваю проект, а после замера согласовываю итоговый объём.</p>
     </div>
+
+    <div class="rate-grid">
+      <div class="rate-card">
+        <h3>Укладка плитки</h3>
+        <dl>
+          <div class="rate-row">
+            <dt>Керамическая плитка</dt>
+            <dd>от 2 000 ₽/м²</dd>
+          </div>
+          <div class="rate-row">
+            <dt>Керамогранит (60 × 60 см)</dt>
+            <dd>от 2 500 ₽/м²</dd>
+          </div>
+          <div class="rate-row">
+            <dt>Крупный формат (от 60 × 120 см)</dt>
+            <dd>от 3 000 ₽/м²</dd>
+          </div>
+          <div class="rate-row">
+            <dt>«Кабанчик» и мелкоформатная плитка</dt>
+            <dd>от 3 500 ₽/м²</dd>
+          </div>
+          <div class="rate-row">
+            <dt>Укладка по диагонали или «ёлочкой»</dt>
+            <dd>+30–50% к базовой цене</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="rate-card">
+        <h3>Дополнительные работы</h3>
+        <dl>
+          <div class="rate-row">
+            <dt>Запил торцов под 45° (заусовка)</dt>
+            <dd>от 1 000 ₽/пог. м</dd>
+          </div>
+          <div class="rate-row">
+            <dt>Прямой рез плитки</dt>
+            <dd>от 500 ₽/пог. м</dd>
+          </div>
+          <div class="rate-row">
+            <dt>Цементная затирка швов</dt>
+            <dd>от 400 ₽/м²</dd>
+          </div>
+          <div class="rate-row">
+            <dt>Эпоксидная затирка швов</dt>
+            <dd>от 1 000 ₽/пог. м</dd>
+          </div>
+          <div class="rate-row">
+            <dt>Сверление отверстий под розетки и трубы</dt>
+            <dd>от 800 ₽/шт.</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="rate-card">
+        <h3>Подготовка основания</h3>
+        <dl>
+          <div class="rate-row">
+            <dt>Грунтовка</dt>
+            <dd>100–200 ₽/м²</dd>
+          </div>
+          <div class="rate-row">
+            <dt>Обмазочная гидроизоляция</dt>
+            <dd>400–1 500 ₽/м²</dd>
+          </div>
+          <div class="rate-row">
+            <dt>Выравнивание стен штукатуркой</dt>
+            <dd>от 700 ₽/м²</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+    <dl class="rate-card rate-bathroom">
+      <div class="rate-row">
+        <dt>Ремонт ванной комнаты под ключ</dt>
+        <dd>от 80 000 ₽</dd>
+      </div>
+    </dl>
 
     <div class="pricing-layout">
       <div class="pricing-card">
