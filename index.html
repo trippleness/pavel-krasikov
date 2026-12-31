@@ -2367,35 +2367,6 @@
     .mobile-contact-bar a:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px;}
     .mobile-contact-bar a:active{opacity:.82;}
   }
-  .holiday-snow{
-    position:fixed;
-    inset:0;
-    z-index:20;
-    overflow:hidden;
-    pointer-events:none;
-  }
-  .holiday-snow__flake{
-    position:absolute;
-    top:0;
-    left:var(--snow-x);
-    width:var(--snow-size);
-    height:var(--snow-size);
-    border-radius:50%;
-    background:#d5e0e8;
-    box-shadow:0 0 0 1px #fff8;
-    opacity:var(--snow-opacity);
-    animation:holiday-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
-  }
-  @keyframes holiday-snow-fall{
-    from{transform:translate3d(0,-8px,0);}
-    to{transform:translate3d(var(--snow-drift),calc(100vh + 8px),0);}
-  }
-  @media(max-width:720px), (pointer:coarse){
-    .holiday-snow__flake:nth-child(n+13){display:none;}
-  }
-  @media(prefers-reduced-motion:reduce){
-    .holiday-snow{display:none;}
-  }
 </style>
 
 </head>
@@ -3167,53 +3138,6 @@
       range.setAttribute('aria-valuetext', 'До: ' + range.value + '%, после: ' + (100 - Number(range.value)) + '%');
     });
   });
-</script>
-
-<script>
-  (() => {
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let snowLayer;
-    let midnightTimer;
-
-    function updateSnow() {
-      window.clearTimeout(midnightTimer);
-      const now = new Date();
-      const month = now.getMonth();
-      const inSeason = month === 11 || (month === 0 && now.getDate() < 15);
-      const showSnow = inSeason && !motionPreference.matches && !document.hidden;
-
-      if (showSnow && !snowLayer) {
-        snowLayer = document.createElement('div');
-        snowLayer.className = 'holiday-snow';
-        snowLayer.setAttribute('aria-hidden', 'true');
-        for (let index = 0; index < 24; index += 1) {
-          const flake = document.createElement('span');
-          const duration = 13 + Math.random() * 15;
-          flake.className = 'holiday-snow__flake';
-          flake.style.setProperty('--snow-x', Math.random() * 100 + '%');
-          flake.style.setProperty('--snow-size', 2 + Math.random() * 2 + 'px');
-          flake.style.setProperty('--snow-opacity', 0.28 + Math.random() * 0.27);
-          flake.style.setProperty('--snow-duration', duration + 's');
-          flake.style.setProperty('--snow-delay', -Math.random() * duration + 's');
-          flake.style.setProperty('--snow-drift', Math.random() * 32 - 16 + 'px');
-          snowLayer.append(flake);
-        }
-        document.body.append(snowLayer);
-      } else if (!showSnow && snowLayer) {
-        snowLayer.remove();
-        snowLayer = undefined;
-      }
-
-      if (showSnow) {
-        const midnight = new Date(now.getFullYear(), month, now.getDate() + 1);
-        midnightTimer = window.setTimeout(updateSnow, midnight - now);
-      }
-    }
-
-    motionPreference.addEventListener('change', updateSnow);
-    document.addEventListener('visibilitychange', updateSnow);
-    updateSnow();
-  })();
 </script>
 
 </body>
